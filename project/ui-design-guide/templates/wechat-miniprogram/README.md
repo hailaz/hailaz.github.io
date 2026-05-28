@@ -304,4 +304,4 @@ Page({
 - WeUI 官方：https://weui.io/
 - 小程序设计指南：https://developers.weixin.qq.com/miniprogram/design/
 - Skin / 主题化：https://developers.weixin.qq.com/miniprogram/dev/framework/ability/darkmode.html
-- 预览与配置：`.codebuddy/skills/ui-design-guide/preview/preview-template.html` + `configurator/`
+- 预览与配置：`project/ui-design-guide/preview/preview-template.html` + `configurator/`

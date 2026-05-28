@@ -100,11 +100,23 @@ const config = {
             position: 'left',
           },
           {
-            href: 'https://www.hailaz.cn/gflearn/docs/index',
-            label: 'GFLearn',
+            href: '/projects.html',
+            label: '项目集',
             position: 'left',
             target: '_self',
           },
+          {
+            href: '/ui-design-guide/configurator/',
+            label: '设计工作台',
+            position: 'left',
+            target: '_self',
+          },
+          // {
+          //   href: 'https://www.hailaz.cn/gflearn/docs/index',
+          //   label: 'GFLearn',
+          //   position: 'left',
+          //   target: '_self',
+          // },
          
           {
             href: 'https://github.com/hailaz',

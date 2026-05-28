@@ -5,7 +5,7 @@
 ## 启动
 
 ```bash
-cd .codebuddy/skills/ui-design-guide
+cd project/ui-design-guide
 python3 -m http.server 18888
 # 浏览器访问：http://localhost:18888/configurator/
 ```

@@ -1,9 +1,6 @@
----
-name: ui-design-guide
-description: "约束并指导多端（微信小程序/H5/PC/UniApp）多框架（HTML/Vue/React）多 UI 库（WeUI/Tailwind/Shadcn/AntD/Arco/TDesign）项目的 UI 设计与代码产出。**针对微信小程序做了全流程优化**：内置 weui-light/weui-dark 主题、WeUI 组件规范、rpx 换算、胶囊按钮/TabBar/安全区避让、11 种小程序页面骨架预览。提供 design-tokens 与 brand-kit 双契约、Vibe 风格映射（含 wechat/ecommerce/social）、8 套主题预设、内置可视化配置网页与可交互小程序原型预览器。This skill should be used when the user is developing or refactoring UI code, mentions design system / theme / tokens / brand kit / vibe / dark mode / accessibility / responsive / WeUI / 微信小程序 / 小程序设计, or wants to apply a unified visual style across pages."
----
-
 # UI Design Guide — UI 设计开发约束器（微信小程序全流程优化版）
+
+> 📖 本文档原为 CodeBuddy Skill 的 `SKILL.md`，迁移至 `project/ui-design-guide/` 后改为普通指南文档。文中部分自动化流程（如 `use_skill` 触发、IDE 内置浏览器自动启动）不再适用，请将其当作功能说明阅读。
 
 ## Purpose
 
@@ -33,7 +30,7 @@ Skill 仅有**一个零构建静态网页**：`configurator/`。**激进合一�
 
 | 工具 | 入口路径 | 内置预览 URL（起服务后） |
 |---|---|---|
-| **Configurator 设计工作台** | `.codebuddy/skills/ui-design-guide/configurator/` | `http://localhost:18888/configurator/` |
+| **Configurator 设计工作台** | `project/ui-design-guide/configurator/` | `http://localhost:18888/configurator/` 或 站点部署后访问 `/ui-design-guide/configurator/` |
 
 ### 能力速览
 
@@ -56,7 +53,7 @@ Skill 仅有**一个零构建静态网页**：`configurator/`。**激进合一�
    ```
 2. **启动本地静态服务**（workspace 根下执行，后台运行）：
    ```bash
-   cd <workspace>/.codebuddy/skills/ui-design-guide && python3 -m http.server 18888 &
+   cd <workspace>/project/ui-design-guide && python3 -m http.server 18888 &
    ```
 3. **在 IDE 内置浏览器打开**（使用 `preview_url` 工具，用户直接在编辑器里看到）：
    - `http://localhost:18888/configurator/`
@@ -79,9 +76,9 @@ Skill 仅有**一个零构建静态网页**：`configurator/`。**激进合一�
 3. 告知用户也可尝试：
    ```bash
    # Node 环境
-   npx serve .codebuddy/skills/ui-design-guide -p 18888
+   npx serve project/ui-design-guide -p 18888
    # 或 PHP
-   php -S localhost:18888 -t .codebuddy/skills/ui-design-guide
+   php -S localhost:18888 -t project/ui-design-guide
    ```
 
 ## Workflow

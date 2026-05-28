@@ -45,7 +45,7 @@ UI 设计开发约束器 Skill（**微信小程序全流程优化版**）。在�
 
 ```
 ui-design-guide/
-├── SKILL.md                 # 主入口（含小程序全流程约束）
+├── GUIDE.md                 # 主入口（含小程序全流程约束，原 SKILL.md）
 ├── README.md                # 本文件
 ├── assets/
 │   ├── design-tokens.schema.json  # tokens 契约
