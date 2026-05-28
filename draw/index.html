@@ -1,11 +1,394 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>画画</title>
+    <title>🎨 字符画生成器 · Image to ASCII</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: #ffffff;
+            --text: #1f2329;
+            --text-secondary: #646a73;
+            --border: #e5e6eb;
+            --primary: #667eea;
+            --primary-hover: #5568d3;
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 12px 32px rgba(102, 126, 234, 0.15);
+            --radius: 12px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #17181a;
+                --card-bg: #232427;
+                --text: #e5e6eb;
+                --text-secondary: #8f959e;
+                --border: #2e2f33;
+                --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: var(--bg-gradient);
+            color: #fff;
+            padding: 32px 24px 56px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,.1) 0%, transparent 40%);
+        }
+        .hero h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+            font-weight: 700;
+            position: relative;
+        }
+        .hero p {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: -32px auto 0;
+            padding: 0 24px 48px;
+            position: relative;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        /* 控制面板 */
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: center;
+        }
+        @media (max-width: 720px) {
+            .controls { grid-template-columns: 1fr; }
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .control-group label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* 缩放滑块 */
+        .scale-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 240px;
+        }
+        input[type=range] {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.4);
+            transition: transform 0.15s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        input[type=range]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+        .scale-value {
+            min-width: 56px;
+            padding: 4px 10px;
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* 上传按钮 */
+        .file-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            border: 0;
+        }
+        .file-btn:hover { background: var(--primary-hover); }
+        .file-btn:active { transform: scale(0.97); }
+        .file-btn input { display: none; }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* 视图区域 */
+        .views {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 900px) {
+            .views { grid-template-columns: 1fr; }
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 0 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        .panel-title .badge {
+            font-size: 11px;
+            padding: 2px 8px;
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary);
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .preview-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .img-preview {
+            background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%, transparent 75%, #f0f0f0 75%, #f0f0f0),
+                        linear-gradient(45deg, #f0f0f0 25%, transparent 25%, transparent 75%, #f0f0f0 75%, #f0f0f0);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+        @media (prefers-color-scheme: dark) {
+            .img-preview {
+                background: linear-gradient(45deg, #2a2b2e 25%, transparent 25%, transparent 75%, #2a2b2e 75%, #2a2b2e),
+                            linear-gradient(45deg, #2a2b2e 25%, transparent 25%, transparent 75%, #2a2b2e 75%, #2a2b2e);
+                background-size: 16px 16px;
+                background-position: 0 0, 8px 8px;
+            }
+        }
+        .img-preview img {
+            max-width: 100%;
+            max-height: 280px;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .canvas-preview {
+            text-align: center;
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 8px;
+            overflow: auto;
+            max-height: 280px;
+        }
+        @media (prefers-color-scheme: dark) {
+            .canvas-preview { background: #2a2b2e; }
+        }
+        .canvas-preview canvas {
+            max-width: 100%;
+            display: inline-block;
+            image-rendering: pixelated;
+        }
+
+        /* ASCII 输出 */
+        .ascii-output {
+            width: 100%;
+            min-height: 560px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: "SFMono-Regular", "Consolas", "Liberation Mono", "Menlo", monospace;
+            font-size: 6px;
+            line-height: 0.6;
+            letter-spacing: 0;
+            background: #0d1117;
+            color: #58a6ff;
+            resize: vertical;
+            white-space: pre;
+            outline: none;
+            overflow: auto;
+        }
+        .ascii-output:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 10px 20px;
+            background: var(--text);
+            color: var(--card-bg);
+            border-radius: 8px;
+            font-size: 13px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <h1>🎨 字符画生成器</h1>
+        <p>把图片转换成 ASCII 字符艺术 · Image to ASCII Art</p>
+    </header>
+
+    <div class="container">
+        <!-- 控制面板 -->
+        <section class="card">
+            <div class="controls">
+                <div class="control-group">
+                    <div class="scale-wrap">
+                        <label for="mySF">🔍 缩放精度</label>
+                        <input type="range" id="mySF" min="0.01" max="0.5" step="0.01" value="0.10">
+                        <span class="scale-value" id="scaleValue">0.10</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label class="file-btn">
+                        📷 选择图片
+                        <input type="file" accept="image/*" onchange="selectImage(this)">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 视图区 -->
+        <div class="views">
+            <!-- 左：原图 + 灰度 -->
+            <div class="preview-stack">
+                <section class="card">
+                    <h3 class="panel-title">
+                        <span>原图预览</span>
+                        <span class="badge">Source</span>
+                    </h3>
+                    <div class="img-preview">
+                        <img id="imageSource" src="dlam.jpg" alt="">
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h3 class="panel-title">
+                        <span>灰度图（采样后）</span>
+                        <span class="badge">Grayscale</span>
+                    </h3>
+                    <div class="canvas-preview">
+                        <canvas id="myCanvas"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 右：ASCII 输出 -->
+            <section class="card">
+                <h3 class="panel-title">
+                    <span>ASCII 输出</span>
+                    <span style="display:flex; gap:8px; align-items:center;">
+                        <button class="copy-btn" onclick="copyAscii()">📋 复制</button>
+                        <span class="badge">ASCII</span>
+                    </span>
+                </h3>
+                <textarea id="myArea" class="ascii-output" spellcheck="false" readonly></textarea>
+            </section>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">已复制到剪贴板</div>
+
     <script>
         var arr = ['W', '@', '#', '8', '&', '*', 'o', ':', '.', ' '];
 
@@ -17,101 +400,104 @@
             ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
             return canvas;
         }
+
         function toGray(canvas) {
             var context = canvas.getContext("2d");
-
             var canvasData = context.getImageData(0, 0, canvas.width, canvas.height);
-            // alert(canvasData.width.toString());
-            // alert(canvasData.height.toString()); // gray filter 
-            var strxA = new Array();
+            var strxA = [];
             for (var x = 0; x < canvasData.width; x++) {
-                var stryA = new Array();
-                for (var y = 0; y < canvasData.height; y++) { // Index of the pixel in the array 
+                var stryA = [];
+                for (var y = 0; y < canvasData.height; y++) {
                     var idx = (x + y * canvasData.width) * 4;
                     var r = canvasData.data[idx + 0];
                     var g = canvasData.data[idx + 1];
-                    var b = canvasData.data[idx + 2]; // calculate gray scale value 
-                    var gray = .299 * r + .587 * g + .114 * b; // assign gray scale value 
-                    canvasData.data[idx + 0] = gray; // Red channel 
-                    canvasData.data[idx + 1] = gray; // Green channel 
-                    canvasData.data[idx + 2] = gray; // Blue channel 
-                    canvasData.data[idx + 3] = 255; // Alpha channel 
-                    // add black border 
-                    // if (x < 8 || y < 8 || x > (canvasData.width - 8) || y > (canvasData.height - 8)) {
-                    //     canvasData.data[idx + 0] = 0;
-                    //     canvasData.data[idx + 1] = 0; canvasData.data[idx + 2] = 0;
-                    // }
-                    var index = gray / (Math.ceil(255 / arr.length) + 0.5)
-                    // pushArea(arr[Math.floor(index)]);
+                    var b = canvasData.data[idx + 2];
+                    var gray = .299 * r + .587 * g + .114 * b;
+                    canvasData.data[idx + 0] = gray;
+                    canvasData.data[idx + 1] = gray;
+                    canvasData.data[idx + 2] = gray;
+                    canvasData.data[idx + 3] = 255;
+                    var index = gray / (Math.ceil(255 / arr.length) + 0.5);
                     stryA.push(arr[Math.floor(index)]);
                 }
                 strxA.push(stryA);
             }
-            context.putImageData(canvasData, 0, 0); // at coords  0, 0
-            clearArea();
-            show(strxA);
+            context.putImageData(canvasData, 0, 0);
+            renderAscii(strxA);
         }
-        function show(xyA) {
+
+        function renderAscii(xyA) {
             var xL = xyA.length;
             var yL = xyA[0].length;
+            var lines = [];
             for (let y = 0; y < yL; y++) {
                 var str = "";
                 for (let x = 0; x < xL; x++) {
-                    str += xyA[x][y]
+                    str += xyA[x][y];
                 }
-                pushArea(str + "\n");
+                lines.push(str);
             }
+            document.getElementById('myArea').value = lines.join('\n');
         }
+
         function loadImage(image) {
-            // var image = document.getElementById("imageSource"); // re-size the canvas deminsion 
             var sf = document.getElementById("mySF");
-            var canvas = image2Canvas("myCanvas", image, sf.value);
+            var canvas = image2Canvas("myCanvas", image, parseFloat(sf.value));
             toGray(canvas);
         }
-        window.onload = function () {
-            var imgEle = document.getElementById('imageSource');
-            console.log(imgEle);
-            loadImage(imgEle);
-            imgEle.onload = function () {
-                console.log(this);
-                loadImage(this);
-            };
 
-
-        };
         function selectImage(file) {
-            if (!file.files || !file.files[0]) {
-                return;
-            }
+            if (!file.files || !file.files[0]) return;
             var _URL = window.URL || window.webkitURL;
             var imgEle = document.getElementById('imageSource');
             imgEle.src = _URL.createObjectURL(file.files[0]);
-
         }
 
-        function clearArea() {
-            var textArea = document.getElementById('myArea');
-            textArea.value = "";
-        }
-        function pushArea(t) {
-            var textArea = document.getElementById('myArea');
-            textArea.value = textArea.value + t;
-            // console.log(t)
+        function copyAscii() {
+            var ta = document.getElementById('myArea');
+            ta.removeAttribute('readonly');
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('✓ 已复制到剪贴板');
+            } catch (e) {
+                showToast('复制失败，请手动复制');
+            }
+            ta.setAttribute('readonly', 'readonly');
+            window.getSelection().removeAllRanges();
         }
 
-        function sf(t) {
+        function showToast(msg) {
+            var t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(function () {
+                t.classList.remove('show');
+            }, 1800);
+        }
+
+        // 初始化
+        window.addEventListener('load', function () {
             var imgEle = document.getElementById('imageSource');
-            loadImage(imgEle);
-        }
-    </script>
-</head>
+            var sfInput = document.getElementById('mySF');
+            var scaleValue = document.getElementById('scaleValue');
 
-<body>
-    缩放：<input type="number" name="" id="mySF" max = "1"  min = "0.01" step = "0.01" value="0.10" onchange="sf(this)">
-    <input type="file" name="" id="" onchange="selectImage(this)">
-    <img id="imageSource" src="dlam.jpg" alt="" style="width: 20%;height: 20%;">
-    <canvas id="myCanvas"></canvas>
-    <textarea name="" id="myArea" cols="300" rows="200" style="line-height: 0.6;"></textarea>
+            // 缩放滑块
+            sfInput.addEventListener('input', function () {
+                scaleValue.textContent = parseFloat(this.value).toFixed(2);
+            });
+            sfInput.addEventListener('change', function () {
+                loadImage(imgEle);
+            });
+
+            // 图片加载
+            if (imgEle.complete && imgEle.naturalWidth) {
+                loadImage(imgEle);
+            }
+            imgEle.onload = function () { loadImage(this); };
+        });
+    </script>
 </body>
 
 </html>
