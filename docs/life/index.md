@@ -1,5 +1,6 @@
 ---
 title: 生活
+sidebar_position: -100
 ---
 
 ## 多姿多彩
