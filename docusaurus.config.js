@@ -100,13 +100,13 @@ const config = {
             position: 'left',
           },
           {
-            href: '/projects.html',
+            href: 'pathname:///projects.html',
             label: '项目集',
             position: 'left',
             target: '_self',
           },
           {
-            href: '/ui-design-guide/configurator/',
+            href: 'pathname:///ui-design-guide/configurator/',
             label: '设计工作台',
             position: 'left',
             target: '_self',
