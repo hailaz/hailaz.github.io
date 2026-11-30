@@ -140,7 +140,7 @@ export default function Home() {
               <div className={styles.sectionTitle}>常用</div>
               <div className={styles.linkList}>
                 <a className={styles.linkItem} href='https://t.bilibili.com/' target="_blank">B站</a>
-                <a className={styles.linkItem} href='https://www.speedtest.cn/' target="_blank">测速</a>
+                <a className={styles.linkItem} href='https://www.speedtest.cn/' target="_blank">测速1</a>
               </div>
             </div>
 
