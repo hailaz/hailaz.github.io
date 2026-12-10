@@ -1,0 +1,9 @@
+{
+  "label": "把代码库修成 Agent 能干活的地方",
+  "position": 90,
+  "link": {
+    "type": "doc",
+    "id": "tech/poteto-book/index"
+  },
+  "collapsed": true
+}
