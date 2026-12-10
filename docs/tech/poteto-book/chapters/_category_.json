@@ -1,0 +1,9 @@
+{
+  "label": "分章阅读",
+  "position": 2,
+  "link": {
+    "type": "doc",
+    "id": "tech/poteto-book/chapters/index"
+  },
+  "collapsed": true
+}
