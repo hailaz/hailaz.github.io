@@ -12,7 +12,6 @@ const config = {
   url: 'https://hailaz.github.io',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
   favicon: 'img/favicon.ico',
   staticDirectories: ['project', 'static'],
 
@@ -36,7 +35,14 @@ const config = {
       async: true,
     },
   ],
-  themes: ['@docusaurus/theme-live-codeblock'],
+  themes: ['@docusaurus/theme-live-codeblock', '@docusaurus/theme-mermaid'],
+  markdown: {
+    mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
+  clientModules: [require.resolve('./src/client/d3-transition.js')],
   presets: [
     [
       'classic',

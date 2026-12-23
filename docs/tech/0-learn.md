@@ -11,6 +11,7 @@ sidebar_position: 0
 - [Go 语言](./go/)
 - [Go 语言技巧](./go/tips)
 - [Go 知识总结](./go/summary)
+- [GoFrame 项目 AI 迭代约束指南](./go/goframe-ai-constraints)
   - [文档团队 Golang 最佳实践 & CR 案例集](./go/文章摘录/文档团队GolangCR案例集&最佳实践)
   - [gorun](./go/示例/gorun)
   - [goset](./go/示例/goset)
