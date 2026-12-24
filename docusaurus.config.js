@@ -138,6 +138,13 @@ const config = {
         theme: lightCodeTheme,
         darkTheme: darkCodeTheme,
       },
+      mermaid: {
+        options: {
+          flowchart: {
+            wrappingWidth: 600,
+          },
+        },
+      },
     }),
   plugins: [
     // 多文档

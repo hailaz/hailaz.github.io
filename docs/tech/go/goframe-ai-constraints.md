@@ -26,27 +26,11 @@ tags:
 约束分四层，缺一层就会出现盲区。
 
 ```mermaid
-flowchart LR
-    subgraph L1["① 上下文层<br/>告诉 AI 怎么做"]
-        A1["AGENTS.md<br/>目录·命令·规范·禁区"]
-        A2["Skill<br/>API开发·修bug·发布"]
-    end
-    subgraph L2["② 质量层<br/>判断做得对不对"]
-        B1["gofmt / goimports"]
-        B2["golangci-lint"]
-        B3["go test / -race"]
-        B4["govulncheck / gosec"]
-    end
-    subgraph L3["③ 结构层<br/>防止架构被打穿"]
-        C1["depguard<br/>依赖方向"]
-        C2["gen 一致性<br/>git diff --exit-code"]
-        C3["apidiff<br/>API 兼容"]
-    end
-    subgraph L4["④ 流程层<br/>人来兜底"]
-        D1["feature 分支"]
-        D2["PR + review"]
-        D3["回滚预案"]
-    end
+flowchart TB
+    L1["① 上下文层 · 告诉 AI 怎么做<br/>AGENTS.md（目录·命令·规范·禁区）<br/>Skill（API开发·修bug·发布）"]
+    L2["② 质量层 · 判断做得对不对<br/>gofmt / goimports ｜ golangci-lint<br/>go test / -race ｜ govulncheck / gosec"]
+    L3["③ 结构层 · 防止架构被打穿<br/>depguard（依赖方向）｜ apidiff（API 兼容）<br/>gen 一致性（git diff --exit-code）"]
+    L4["④ 流程层 · 人来兜底<br/>feature 分支 ｜ PR + review ｜ 回滚预案"]
     L1 --> L2 --> L3 --> L4
 ```
 
@@ -65,7 +49,7 @@ flowchart LR
 GoFrame 的分层是框架给的，AI 的主要破坏力在于**越层调用**。
 
 ```mermaid
-flowchart LR
+flowchart TB
     API["api<br/>入参/出参结构体"] --> CTRL["controller<br/>收参·调service·返回"]
     CTRL --> SVC["service<br/>接口定义（生成）"]
     SVC --> LOGIC["logic<br/>业务实现"]
