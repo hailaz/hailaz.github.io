@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkhailaz_github_io=globalThis.webpackChunkhailaz_github_io||[]).push([[7089],{37089(i,a,h){h.d(a,{createArchitectureServices:()=>e.S});var e=h(45796);h(4954)}}]);

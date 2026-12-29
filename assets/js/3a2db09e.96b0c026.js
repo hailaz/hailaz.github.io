@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkhailaz_github_io=globalThis.webpackChunkhailaz_github_io||[]).push([[8121],{68070(a){a.exports=JSON.parse('{"tags":[{"label":"audition","permalink":"/blog/tags/audition","count":1},{"label":"log","permalink":"/blog/tags/log","count":1}]}')}}]);
